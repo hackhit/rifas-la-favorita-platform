@@ -55,5 +55,6 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-# Iniciar la aplicación
-CMD ["node", "--import", "./instrument.server.mjs", "apps/web/.output/server/index.mjs"]
+# Iniciar la aplicación usando el script del package.json para manejar correctamente las rutas
+# Esto asegura que el CWD sea apps/web y encuentre .output/server/index.js
+CMD ["npm", "run", "start", "--workspace=rifas-la-favorita-web"]

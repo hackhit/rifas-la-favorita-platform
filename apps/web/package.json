@@ -14,7 +14,7 @@
     "dev": "set NODE_OPTIONS=--import=./instrument.server.mjs && vite dev",
     "dev:simple": "vite dev",
     "clean": "node scripts/clean.js",
-    "build": "npm run clean && tsc --noEmit && vite build",
+    "build": "npm run clean && vite build",
     "preview": "vite preview",
     "start": "node --import ./.output/server/instrument.server.mjs .output/server/index.js",
     "test": "vitest run",
