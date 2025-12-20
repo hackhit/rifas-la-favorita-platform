@@ -13,23 +13,21 @@ WORKDIR /app
 RUN apk add --no-cache libc6-compat
 
 # Copiar archivos de dependencias
-COPY package.json package-lock.json ./
-
-# Instalar dependencias
-RUN npm ci
-
-# Copiar el código fuente
+# Copiar todo el código fuente PRIMERO para que npm ci detecte los workspaces
 COPY . .
 
-# Argumentos de construcción (Build Args) para inyectar variables en tiempo de compilación si es necesario
+# Instalar dependencias (ahora sí detectará apps/web/package.json)
+RUN npm ci
+
+# Argumentos de construcción
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
 ARG VITE_FRONTEND_URL
 ARG VITE_API_URL
 ARG VITE_STRAPI_URL
 
-# Construir la aplicación usando el script estándar (Incluye Clean, Typecheck y Post-Build verify)
-RUN npm run build
+# Construir SOLAMENTE la web (evita errores con el backend)
+RUN npm run build --workspace=apps/web
 
 # Etapa 2: Imagen de Producción
 FROM node:20-alpine AS runner
