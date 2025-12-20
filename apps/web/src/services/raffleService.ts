@@ -1,5 +1,4 @@
 
-import { raffles } from '../lib/strapiClient'
 
 export type RaffleStatus = 'ACTIVE' | 'CLOSED' | 'COMING_SOON'
 
@@ -13,53 +12,42 @@ export interface Raffle {
   image: string
 }
 
+// Mock data to replace Strapi
+// TODO: Replace with real database call (e.g., Supabase) when ready
+const MOCK_RAFFLES: Array<Raffle> = [
+  {
+    id: '1',
+    title: 'Gran Sorteo de Fin de Año',
+    date: '2025-12-31',
+    prize: 'Toyota Hilux 2025 0km',
+    ticketPrice: '$20.00',
+    status: 'ACTIVE',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1bcfb0?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: '2',
+    title: 'Sorteo Día de la Madre',
+    date: '2026-05-15',
+    prize: 'Viaje a Cancún para 2 personas',
+    ticketPrice: '$10.00',
+    status: 'COMING_SOON',
+    image: 'https://images.unsplash.com/photo-1496417263034-38ec4f0d6b21?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: '3',
+    title: 'Sorteo Relámpago',
+    date: '2025-06-15',
+    prize: 'iPhone 16 Pro Max',
+    ticketPrice: '$5.00',
+    status: 'CLOSED',
+    image: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800'
+  }
+]
+
 export const RaffleService = {
-  getAll: async (): Promise<Raffle[]> => {
-    try {
-      const response = await raffles.find({
-        populate: ['imagen'],
-      })
-
-      // @ts-ignore - Strapi client types might not be fully inferred without schema generation
-      const data = response.data || []
-
-      return data.map((item: any) => {
-        // Handle Strapi v5 Image structure (which can be an array or object depending on single/multiple)
-        const imageFormat = item.imagen
-        let imageUrl = ''
-        
-        if (imageFormat) {
-             // If it's an array (sometimes Strapi returns array for single media if not configured strictly)
-             if (Array.isArray(imageFormat) && imageFormat.length > 0) {
-                 imageUrl = imageFormat[0].url
-             } else if (imageFormat.url) {
-                 imageUrl = imageFormat.url
-             }
-        }
-        
-        // Ensure full URL if it's relative
-        if (imageUrl && !imageUrl.startsWith('http')) {
-             imageUrl = `${import.meta.env.VITE_STRAPI_URL}${imageUrl}`
-        }
-
-        // Fallback image
-        if (!imageUrl) {
-            imageUrl = 'https://images.unsplash.com/photo-1533473359331-0135ef1bcfb0?auto=format&fit=crop&q=80&w=800'
-        }
-
-        return {
-          id: item.documentId || item.id,
-          title: item.titulo || 'Sorteo Sin Título',
-          date: item.fecha_sorteo || 'Fecha pendiente',
-          prize: item.premio || 'Premio Sorpresa',
-          ticketPrice: item.precio_ticket || 'Consultar',
-          status: (item.estado as RaffleStatus) || 'COMING_SOON',
-          image: imageUrl
-        }
-      })
-    } catch (error) {
-      console.error('Error fetching raffles from Strapi:', error)
-      return []
-    }
+  getAll: async (): Promise<Array<Raffle>> => {
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 500))
+    return MOCK_RAFFLES
   }
 }

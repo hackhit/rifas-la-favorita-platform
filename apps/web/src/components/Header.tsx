@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import {
-  Menu,
-  X,
+  Award,
   Home,
+  Menu,
+  Phone,
   Ticket,
   Users,
-  Phone,
-  Award,
+  X,
 } from 'lucide-react'
 
 export default function Header() {
@@ -17,7 +17,7 @@ export default function Header() {
     { to: '/', label: 'Inicio', icon: <Home size={20} /> },
     { to: '/nosotros', label: 'Nosotros', icon: <Users size={20} /> },
     { to: '/sorteos', label: 'Sorteos', icon: <Ticket size={20} /> },
-    { to: '/', label: 'Resultados', icon: <Award size={20} /> }, // Placeholder until Results page exists
+    { to: '/resultados', label: 'Resultados', icon: <Award size={20} /> },
     { to: '/contacto', label: 'Contacto', icon: <Phone size={20} /> },
   ]
 
@@ -36,17 +36,11 @@ export default function Header() {
                 <Menu size={24} />
                 </button>
                 <Link to="/" className="flex items-center gap-2 group">
-                    <div className="w-10 h-10 bg-linear-to-tr from-amber-400 to-amber-600 rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-transform">
-                        <span className="text-black font-black text-xl italic">F</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-white font-black leading-none uppercase tracking-tight text-lg group-hover:text-amber-400 transition-colors">
-                            Rifas
-                        </span>
-                        <span className="text-amber-500 font-bold text-xs uppercase tracking-[0.3em] leading-none">
-                            La Favorita
-                        </span>
-                    </div>
+                    <img 
+                        src="/logo-new.jpg" 
+                        alt="Rifas La Favorita" 
+                        className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
                 </Link>
             </div>
 
@@ -56,6 +50,11 @@ export default function Header() {
                     <Link
                         key={idx}
                         to={link.to}
+                        onClick={() => {
+                            if (link.label === 'Inicio') {
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }
+                        }}
                         className="text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors relative group py-2"
                         activeProps={{
                             className: 'text-white'
@@ -66,7 +65,15 @@ export default function Header() {
                     </Link>
                 ))}
                 
-                <button className="px-6 py-2 bg-white text-black font-bold uppercase text-xs tracking-widest hover:bg-amber-400 transition-colors">
+                <button 
+                    onClick={() => {
+                        const phones = ['584262750225', '584165424374', '584167452305'];
+                        const randomPhone = phones[Math.floor(Math.random() * phones.length)];
+                        const message = encodeURIComponent('quiero mi tickets con mi oferta respectiva y las formas de pago');
+                        window.open(`https://wa.me/${randomPhone}?text=${message}`, '_blank');
+                    }}
+                    className="px-6 py-2 bg-white text-black font-bold uppercase text-xs tracking-widest hover:bg-amber-400 transition-colors"
+                >
                     Comprar Ticket
                 </button>
             </nav>
@@ -105,7 +112,7 @@ export default function Header() {
                     className: 'bg-amber-500/10 text-amber-500'
                 }}
              >
-                <div className="text-gray-500 group-hover:text-amber-500 transition-colors">
+                <div className="text-gray-400 group-hover:text-amber-500 transition-colors">
                     {link.icon}
                 </div>
                 <span className="font-bold uppercase tracking-wider text-sm">{link.label}</span>
@@ -115,9 +122,16 @@ export default function Header() {
            <div className="mt-8 p-6 bg-linear-to-br from-amber-500/10 to-transparent rounded-2xl border border-amber-500/20">
               <h4 className="font-bold text-amber-500 mb-2">¿Necesitas ayuda?</h4>
               <p className="text-gray-400 text-sm mb-4">Contáctanos directamente por WhatsApp para soporte inmediato.</p>
-              <button className="w-full py-3 bg-amber-500 text-black font-bold uppercase text-xs tracking-widest rounded hover:bg-amber-400 transition-colors">
+              <a 
+                  href="https://wa.me/584165424374"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 bg-amber-500 text-black font-bold uppercase text-xs tracking-widest rounded hover:bg-amber-400 transition-colors block text-center"
+                  data-track="contact_whatsapp"
+                  data-location="header_mobile_drawer"
+              >
                   Chat Soporte
-              </button>
+              </a>
            </div>
         </nav>
       </aside>

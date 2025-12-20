@@ -10,7 +10,7 @@ export interface InstagramPost {
 }
 
 export interface InstagramFeedState {
-  data: InstagramPost[]
+  data: Array<InstagramPost>
   isLoading: boolean
   error: Error | null
 }

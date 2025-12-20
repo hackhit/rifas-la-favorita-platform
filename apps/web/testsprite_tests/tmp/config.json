@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5173",
+  "executionArgs": {
+    "projectName": "web",
+    "projectPath": "C:\\desarrollo\\rifas-la-favorita-platform\\apps\\web",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-UpoBKBSUF5U7kfEQ6YyiqzcT5aLY7PGckgxdl9S2r1z1bfmbBgtwL5yvw9qgrtwTUQvwauIHQFnDp5KphW2oJYhee-0Sce-cxEf3k32CL-Xxc94dWHyuREilQiqc-NNqq0E"
+    }
+  },
+  "proxy": "http://85915049-baf4-4d1d-957c-a42561632992:7E4KnXNIIB1Ag9E1Ml6VL3G1EjP0ls2h@tun.testsprite.com:8080"
+}

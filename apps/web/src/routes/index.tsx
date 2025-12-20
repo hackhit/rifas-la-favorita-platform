@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import {
   ShieldCheck,
   Award,
@@ -9,9 +9,24 @@ import {
 import InstagramFeed from '../components/InstagramFeed'
 import WinnersSection from '../components/WinnersSection'
 import FAQSection from '../components/FAQSection'
-import ContactSection from '../components/ContactSection'
 
-export const Route = createFileRoute('/')({ component: RouteComponent })
+import Footer from '../components/Footer'
+import CountdownTimer from '../components/CountdownTimer'
+import { TicketPackages } from '../components/TicketPackages'
+import { PrizesShowcase } from '../components/PrizesShowcase'
+import { PaymentArsenal } from '../components/PaymentArsenal'
+
+export const Route = createFileRoute('/')({
+  component: RouteComponent,
+  head: () => ({
+    links: [
+      {
+        rel: 'canonical',
+        href: 'https://www.lafavoritarifas.com',
+      },
+    ],
+  }),
+})
 
 function RouteComponent() {
   const features = [
@@ -46,7 +61,7 @@ function RouteComponent() {
           <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-amber-500/30 bg-amber-500/5 backdrop-blur-md">
             <Ticket className="w-4 h-4 text-amber-500 animate-pulse" />
             <span className="text-xs font-bold tracking-[0.3em] uppercase text-amber-400">
-              Sorteos Exclusivos en Barinas
+              Sorteos para toda Venezuela y el Mundo
             </span>
           </div>
           
@@ -60,21 +75,43 @@ function RouteComponent() {
           <p className="text-xl md:text-3xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed">
             Repartiendo alegría y cumpliendo sueños con la seriedad que nos caracteriza.
           </p>
+
+          <div className="w-full max-w-6xl mx-auto mt-12 mb-8 transform hover:scale-[1.01] transition-transform duration-500">
+            <CountdownTimer />
+          </div>
           
           <div className="pt-10 flex flex-col sm:flex-row items-center justify-center gap-8">
-            <Link
-              to="/"
-              className="group relative px-14 py-6 bg-linear-to-r from-amber-500 to-amber-600 text-black font-black uppercase tracking-widest text-sm rounded-none overflow-hidden hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_-10px_rgba(245,158,11,0.5)]"
+            {/* Button always rendered to avoid hydration mismatch */}
+            <button
+              onClick={() => {
+                const phones = ['584262750225', '584165424374', '584167452305'];
+                const randomPhone = phones[Math.floor(Math.random() * phones.length)];
+                const message = encodeURIComponent('quiero mi tickets con mi oferta respectiva y las formas de pago');
+                window.open(`https://wa.me/${randomPhone}?text=${message}`, '_blank');
+              }}
+              className="group relative px-14 py-6 bg-linear-to-r from-amber-500 to-amber-600 text-black font-black uppercase tracking-widest text-sm rounded-none overflow-hidden hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_-10px_rgba(245,158,11,0.5)] cursor-pointer"
             >
               <span className="relative z-10">Comprar Ticket</span>
               <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity" />
-            </Link>
-            <button className="px-14 py-6 border border-white/20 text-white font-bold uppercase tracking-widest text-sm hover:bg-white/5 hover:border-amber-500/50 transition-all">
-              Ver Ganadores
             </button>
+            <a 
+              href="#ganadores" 
+              className="px-14 py-6 border border-white/20 text-white font-bold uppercase tracking-widest text-sm hover:bg-white/5 hover:border-amber-500/50 transition-all flex items-center justify-center"
+            >
+              Ver Ganadores
+            </a>
           </div>
         </div>
       </section>
+
+      {/* Prizes Showcase */}
+      <PrizesShowcase />
+
+      {/* Pricing / Packages Section */}
+      <TicketPackages />
+      
+      {/* Payment Arsenal */}
+      <PaymentArsenal />
 
       {/* Values Section */}
       <section className="py-32 px-6 bg-[#0a0a0c]">
@@ -152,40 +189,11 @@ function RouteComponent() {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <ContactSection />
+      {/* Contact Section removed as per user request */}
+      {/* <ContactSection /> */}
 
       {/* Footer */}
-      <footer className="py-20 bg-black border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-sm text-gray-500">
-          <div className="col-span-1 md:col-span-2 space-y-4">
-             <h4 className="text-2xl font-black text-white italic uppercase">Rifas La Favorita</h4>
-             <p className="max-w-sm">
-               La empresa de sorteos líder en Barinas. Llevando alegría, confianza y premios reales a nuestra comunidad.
-             </p>
-          </div>
-          <div>
-            <h5 className="font-bold text-white uppercase tracking-widest mb-6">Enlaces</h5>
-            <ul className="space-y-4">
-              <li><Link to="/" className="hover:text-amber-500 transition-colors">Inicio</Link></li>
-              <li><Link to="/" className="hover:text-amber-500 transition-colors">Sorteos</Link></li>
-              <li><Link to="/" className="hover:text-amber-500 transition-colors">Resultados</Link></li>
-              <li><Link to="/" className="hover:text-amber-500 transition-colors">Contacto</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h5 className="font-bold text-white uppercase tracking-widest mb-6">Legal</h5>
-            <ul className="space-y-4">
-              <li><a href="#" className="hover:text-amber-500 transition-colors">Términos y Condiciones</a></li>
-              <li><a href="#" className="hover:text-amber-500 transition-colors">Política de Privacidad</a></li>
-              <li><a href="#" className="hover:text-amber-500 transition-colors">Juego Responsable</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="mt-20 text-center border-t border-white/5 pt-10">
-           <p className="uppercase tracking-[0.2em] text-xs">© 2025 Rifas La Favorita. Todos los derechos reservados.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

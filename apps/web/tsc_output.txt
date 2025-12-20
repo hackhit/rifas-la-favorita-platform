@@ -1,0 +1,39 @@
+npm warn config ignoring workspace config at C:\desarrollo\rifas-la-favorita-platform\apps\web/.npmrc
+src/lib/api.ts(1,10): error TS2305: Module '"@tanstack/react-query"' has no exported member 'createFetchQuery'.
+src/lib/sendEmail.ts(14,4): error TS2339: Property 'validator' does not exist on type 'ServerFnBuilder<Register, "POST">'.
+src/lib/sendEmail.ts(15,19): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/routes/admin.tsx(4,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/admin/sorteos.tsx(6,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/admin/sorteos.tsx(10,20): error TS6133: 'user' is declared but its value is never read.
+src/routes/admin/sorteos.tsx(11,11): error TS6133: 'navigate' is declared but its value is never read.
+src/routes/admin/sorteos.tsx(20,8): error TS2554: Expected 1-2 arguments, but got 3.
+src/routes/admin/sorteos.tsx(26,27): error TS2339: Property 'data' does not exist on type '{}'.
+src/routes/checkout/$sorteoId.tsx(7,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/checkout/$sorteoId.tsx(15,11): error TS6133: 'navigate' is declared but its value is never read.
+src/routes/checkout/$sorteoId.tsx(38,7): error TS2554: Expected 1-2 arguments, but got 3.
+src/routes/checkout/$sorteoId.tsx(72,9): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+src/routes/checkout/$sorteoId.tsx(74,84): error TS2339: Property 'status' does not exist on type '{}'.
+src/routes/demo/strapi_.$articleId.tsx(1,26): error TS2307: Cannot find module '@/lib/strapiClient' or its corresponding type declarations.
+src/routes/demo/strapi_.$articleId.tsx(19,11): error TS2322: Type '"/demo/strapi"' is not assignable to type '"/" | "/nosotros" | "/sorteos" | "/contacto" | "." | ".." | "/registro" | "/perfil" | "/mis-tickets" | "/login" | "/admin" | "/sorteos/$sorteoId" | "/demo/tanstack-query" | "/checkout/success" | ... 11 more ... | "/demo/start/ssr"'.
+src/routes/login.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/routes/login.tsx(29,22): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ email: string; password: string; }, FormValidateOrFn<{ email: string; password: string; }> | undefined, FormValidateOrFn<{ email: string; password: string; }> | undefined, ... 8 more ..., unknown>'.
+src/routes/login.tsx(34,22): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ email: string; password: string; }, FormValidateOrFn<{ email: string; password: string; }> | undefined, FormValidateOrFn<{ email: string; password: string; }> | undefined, ... 8 more ..., unknown>'.
+src/routes/mis-tickets.tsx(6,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/mis-tickets.tsx(21,8): error TS2554: Expected 1-2 arguments, but got 3.
+src/routes/mis-tickets.tsx(28,27): error TS2339: Property 'data' does not exist on type '{}'.
+src/routes/perfil.tsx(6,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/perfil.tsx(47,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: any; email: any; password: string; }, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, ... 8 more ..., unknown>'.
+src/routes/perfil.tsx(51,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: any; email: any; password: string; }, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, ... 8 more ..., unknown>'.
+src/routes/perfil.tsx(55,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: any; email: any; password: string; }, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, FormValidateOrFn<{ username: any; email: any; password: string; }> | undefined, ... 8 more ..., unknown>'.
+src/routes/registro.tsx(5,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/registro.tsx(20,9): error TS2353: Object literal may only specify known properties, and 'confirmPassword' does not exist in type 'FormValidators<{ username: string; email: string; password: string; confirmPassword: string; }, FormValidateOrFn<{ username: string; email: string; password: string; confirmPassword: string; }> | undefined, ... 7 more ..., FormAsyncValidateOrFn<...> | undefined>'.
+src/routes/registro.tsx(20,27): error TS6198: All destructured elements are unused.
+src/routes/registro.tsx(20,29): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/routes/registro.tsx(20,36): error TS7031: Binding element 'field' implicitly has an 'any' type.
+src/routes/registro.tsx(53,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: string; email: string; password: string; confirmPassword: string; }, FormValidateOrFn<{ username: string; email: string; password: string; confirmPassword: string; }> | undefined, ... 9 more ..., unknown>'.
+src/routes/registro.tsx(57,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: string; email: string; password: string; confirmPassword: string; }, FormValidateOrFn<{ username: string; email: string; password: string; confirmPassword: string; }> | undefined, ... 9 more ..., unknown>'.
+src/routes/registro.tsx(61,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: string; email: string; password: string; confirmPassword: string; }, FormValidateOrFn<{ username: string; email: string; password: string; confirmPassword: string; }> | undefined, ... 9 more ..., unknown>'.
+src/routes/registro.tsx(65,29): error TS2339: Property 'register' does not exist on type 'ReactFormExtendedApi<{ username: string; email: string; password: string; confirmPassword: string; }, FormValidateOrFn<{ username: string; email: string; password: string; confirmPassword: string; }> | undefined, ... 9 more ..., unknown>'.
+src/routes/sorteos/$sorteoId.tsx(6,10): error TS2614: Module '"@/integrations/tanstack-query/devtools"' has no exported member 'TanStackDevtools'. Did you mean to use 'import TanStackDevtools from "@/integrations/tanstack-query/devtools"' instead?
+src/routes/sorteos/$sorteoId.tsx(27,8): error TS2554: Expected 1-2 arguments, but got 3.
+src/routes/sorteos/$sorteoId.tsx(34,26): error TS2339: Property 'data' does not exist on type '{}'.

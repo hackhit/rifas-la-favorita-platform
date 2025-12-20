@@ -1,0 +1,11 @@
+/* TEAM */
+  Chef: Inversiones Hackhit
+  Sous Chef: Antigravity AI
+  Contact: soporte@lafavoritarifas.com
+  Location: Venezuela
+
+/* SITE */
+  Standards: HTML5, CSS3, ES6+
+  Components: React, Tailwind CSS
+  Software: VS Code
+  Built with love and caffeine.

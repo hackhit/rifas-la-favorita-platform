@@ -1,0 +1,599 @@
+[
+  {
+    "id": "TC001",
+    "title": "Homepage Featured Raffles Display",
+    "description": "Verify that the homepage loads featured raffles with prize showcases and countdown timers correctly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the homepage."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that featured raffles are visible with prize galleries."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify countdown timers are displayed and counting down."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Raffle Details Display",
+    "description": "Confirm that navigating to a raffle detail page displays detailed prize images, ticket package options, and real-time ticket availability.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Browse raffle listings and select a raffle."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify prize gallery images are displayed."
+      },
+      {
+        "type": "assertion",
+        "description": "Check ticket package options are shown."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm real-time ticket availability updates are accurate."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Registration with Email and Password",
+    "description": "Test user registration flow with email/password, ensuring form validation and successful account creation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to registration page."
+      },
+      {
+        "type": "action",
+        "description": "Input valid email and password."
+      },
+      {
+        "type": "action",
+        "description": "Submit registration form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify successful account creation and redirect to profile or login."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "User Login with Correct Credentials",
+    "description": "Check login is successful with valid email and password, and JWT token is issued with session management.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page."
+      },
+      {
+        "type": "action",
+        "description": "Input valid email and password."
+      },
+      {
+        "type": "action",
+        "description": "Click login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm login success, JWT token received, and session started."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "User Login with Invalid Credentials",
+    "description": "Verify login fails with incorrect email or password and shows appropriate error message.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page."
+      },
+      {
+        "type": "action",
+        "description": "Input invalid email or password."
+      },
+      {
+        "type": "action",
+        "description": "Click login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Check login failure and proper error message is displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Secure Login with CSRF and Token Handling",
+    "description": "Verify that login uses CSRF token protection and JWT tokens are securely handled with session management.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Inspect login requests to confirm CSRF tokens are included."
+      },
+      {
+        "type": "action",
+        "description": "Perform login and observe JWT token issuance."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify tokens are stored securely and sessions maintained."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Streamlined Checkout - Ticket Selection and Payment Upload",
+    "description": "Test checkout flow includes selection of multiple ticket packages, upload of payment confirmation file, and successful order submission.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to raffle checkout page."
+      },
+      {
+        "type": "action",
+        "description": "Select various ticket package quantities."
+      },
+      {
+        "type": "action",
+        "description": "Upload transfer receipt payment confirmation."
+      },
+      {
+        "type": "action",
+        "description": "Submit checkout form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify order submission success and digital receipt sent via email."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Checkout Payment Confirmation Validation - Invalid Upload",
+    "description": "Ensure checkout rejects invalid or unsupported payment confirmation file formats and prompts user.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to checkout and select ticket packages."
+      },
+      {
+        "type": "action",
+        "description": "Upload payment confirmation file with unsupported file type or corrupted content."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to submit checkout."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm error message about invalid file and submission prevented."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Ticket History Access Post Payment",
+    "description": "Verify that after payment verification, user can access ticket history from profile successfully.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login with completed payment account."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to 'My Tickets' page."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify ticket history displays correct tickets including recent purchases."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Winner Verification Tool - Valid Input",
+    "description": "Test input of valid ticket or ID numbers returns correct winner verification results.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to winner verification tool."
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid ticket number or ID."
+      },
+      {
+        "type": "action",
+        "description": "Submit verification query."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the correct result of winner status is displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Winner Verification Tool - Invalid Input Handling",
+    "description": "Ensure the tool handles incorrect ticket or ID inputs gracefully with informative messages.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to winner verification tool."
+      },
+      {
+        "type": "action",
+        "description": "Input invalid or malformed ticket number or ID."
+      },
+      {
+        "type": "action",
+        "description": "Submit verification."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error message is shown indicating invalid input or no match found."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Admin Panel Raffle CRUD Operations",
+    "description": "Verify admin can successfully create, read, update, and delete raffles without errors in panel.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin and navigate to raffles management section."
+      },
+      {
+        "type": "action",
+        "description": "Create a new raffle with valid data."
+      },
+      {
+        "type": "assertion",
+        "description": "Check new raffle appears in listing."
+      },
+      {
+        "type": "action",
+        "description": "Edit existing raffle details and save."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated raffle data is saved and reflected."
+      },
+      {
+        "type": "action",
+        "description": "Delete a raffle."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm raffle is removed from listings."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Performance Verification - Web Vitals",
+    "description": "Measure Web Vitals scores on mobile devices verifying performance is above 90 for page load and interactivity.",
+    "category": "performance",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Use performance auditing tool on mobile viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm LCP, FID, CLS metrics score above 90."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Real-time Ticket Inventory Update Under Load",
+    "description": "Validate ticket availability updates accurately during simulated peak traffic and heavy concurrent sales.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate multiple users purchasing tickets simultaneously."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time inventory reduces correctly and no overbooking occurs."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Offline Mode Behavior",
+    "description": "Test PWA offline mode functionality with service workers and proper user notification when network is unavailable.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load the platform and then disable network connectivity."
+      },
+      {
+        "type": "action",
+        "description": "Navigate and interact with cached pages."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify offline pages load correctly and offline notification is displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "SEO Metadata Dynamic Update",
+    "description": "Ensure dynamic meta tags, OpenGraph, sitemap entries, and schema.org structured data update correctly per raffle and page.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to multiple raffle and informational pages."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify meta tags and OpenGraph tags in page source match page content."
+      },
+      {
+        "type": "assertion",
+        "description": "Check sitemap includes all public pages."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate schema.org structured data is present and accurate."
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Social Media Integration Verification",
+    "description": "Confirm Instagram feeds and WhatsApp chat widgets load and function properly on their respective pages.",
+    "category": "functional",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Visit page containing Instagram feed."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify feed content loads correctly and updates as expected."
+      },
+      {
+        "type": "action",
+        "description": "Visit page with WhatsApp chat widget."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm WhatsApp widget is interactive and initiates chat properly."
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Contact Form Submission",
+    "description": "Test that contact form accepts user input and submits successfully with confirmation message.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to contact page."
+      },
+      {
+        "type": "action",
+        "description": "Fill contact form with valid data."
+      },
+      {
+        "type": "action",
+        "description": "Submit form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify submission success confirmation is displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Security - Rate Limiting on Critical Endpoints",
+    "description": "Verify rate limiting is enforced on login and checkout endpoints to prevent abuse.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform rapid repeated requests to login endpoint."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm rate limiting blocks further requests after threshold."
+      },
+      {
+        "type": "action",
+        "description": "Perform rapid repeated requests to checkout endpoint."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify rate limit enforcement with appropriate error response."
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Input Sanitization on User Inputs",
+    "description": "Test that all user inputs in forms, including registration and checkout, are sanitized to prevent XSS and injection attacks.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit forms with malicious script injections or special characters."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify inputs are sanitized and scripts do not execute."
+      },
+      {
+        "type": "assertion",
+        "description": "Check application does not crash or show errors."
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "404 Page and Redirect Handling",
+    "description": "Validate that non-existent URLs redirect to custom 404 page with appropriate messaging and navigation options.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to a random non-existing URL."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that 404 Not Found page is displayed with correct layout."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify navigation options back to homepage or other sections."
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Responsive Image Carousel Functionality",
+    "description": "Test that prize showcase and other carousels render and respond correctly on different screen sizes.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "View carousels on desktop viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify images slide correctly and controls function."
+      },
+      {
+        "type": "action",
+        "description": "Resize viewport to mobile dimensions."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm carousel remains functional and responsive."
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Smoke Test - End-to-End User Purchase Flow for Guest User",
+    "description": "Conduct a manual smoke test to validate end-to-end purchase flow from browsing to payment upload for guest users.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Browse raffles, select one, and choose ticket packages."
+      },
+      {
+        "type": "action",
+        "description": "Proceed to checkout as guest."
+      },
+      {
+        "type": "action",
+        "description": "Upload payment receipt and submit."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate receipt of confirmation and access to tickets history if applicable."
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Smoke Test - End-to-End User Purchase Flow for Registered User",
+    "description": "Verify registered user can complete the purchase flow from login to ticket confirmation with less than three steps.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login with registered user."
+      },
+      {
+        "type": "action",
+        "description": "Select raffle and ticket packages."
+      },
+      {
+        "type": "action",
+        "description": "Upload payment receipt and submit."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm purchase completes within 3 steps and receipt is sent."
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Automated Unit Test Coverage Check for Helpers and Security Functions",
+    "description": "Ensure unit tests cover critical helper utilities and security-related code with high pass rates.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Run automated unit test suite."
+      },
+      {
+        "type": "assertion",
+        "description": "Check coverage report shows >90% coverage for helpers and security functions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all tests pass successfully."
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+out
+.next
+.turbo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Version control
+.git
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs
+*.log
+
+# Editor directories
+.idea
+.vscode
+*.swp
+*.swo
+
+# Documentation & Tests
+tests
+coverage
+docs
+README.md
+CHANGELOG.md

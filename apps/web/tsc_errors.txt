@@ -1,0 +1,14 @@
+npm warn config ignoring workspace config at C:\desarrollo\rifas-la-favorita-platform\apps\web/.npmrc
+src/components/MessageBox.tsx(2,1): error TS6133: 'React' is declared but its value is never read.
+src/components/MessageBox.tsx(3,48): error TS2307: Cannot find module 'react-markdown' or its corresponding type declarations.
+src/components/MessageBox.tsx(4,23): error TS2307: Cannot find module 'remark-gfm' or its corresponding type declarations.
+src/components/MessageBox.tsx(5,22): error TS2307: Cannot find module './ui/card' or its corresponding type declarations.
+src/components/MessageBox.tsx(14,9): error TS7031: Binding element 'href' implicitly has an 'any' type.
+src/components/MessageBox.tsx(14,15): error TS7031: Binding element 'children' implicitly has an 'any' type.
+src/components/MessageBox.tsx(25,11): error TS7031: Binding element 'children' implicitly has an 'any' type.
+src/components/MessageBox.tsx(33,12): error TS7031: Binding element 'inline' implicitly has an 'any' type.
+src/components/MessageBox.tsx(33,20): error TS7031: Binding element 'className' implicitly has an 'any' type.
+src/components/MessageBox.tsx(33,31): error TS7031: Binding element 'children' implicitly has an 'any' type.
+src/routes/demo/start.server-funcs.tsx(7,4): error TS2339: Property 'validator' does not exist on type 'ServerFnBuilder<Register, "GET">'.
+src/routes/demo/strapi_.$articleId.tsx(1,26): error TS2307: Cannot find module '@/lib/strapiClient' or its corresponding type declarations.
+src/routes/demo/strapi_.$articleId.tsx(19,11): error TS2322: Type '"/demo/strapi"' is not assignable to type '"/" | "/nosotros" | "/sorteos" | "/contacto" | "." | ".." | "/registro" | "/perfil" | "/mis-tickets" | "/login" | "/admin" | "/sorteos/$sorteoId" | "/demo/tanstack-query" | "/checkout/success" | ... 11 more ... | "/demo/start/ssr"'.

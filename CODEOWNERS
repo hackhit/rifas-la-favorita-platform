@@ -1,0 +1,17 @@
+# This file defines who owns certain parts of the codebase.
+# Code owners are automatically requested for review when someone opens a pull request.
+
+# Global owners
+* @admin @HackhitInv
+
+# Backend related files
+apps/backend/** @backend-team
+
+# Frontend related files
+apps/web/** @frontend-team
+
+# DevOps & Config
+.github/** @devops
+*.json @admin
+*.sh @devops
+docker-compose.yml @devops

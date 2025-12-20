@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "project": "Plataforma Rifas La Favorita",
+    "date": "2025-12-18",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "Rifas La Favorita is a modern, progressive web platform designed to securely manage and sell raffle tickets online, allowing users in Venezuela and worldwide to participate in high-value raffles seamlessly. It offers interactive ticket visualization, real-time availability, secure checkout, and transparent winner announcements with a premium user experience.",
+  "core_goals": [
+    "Minimize friction in ticket purchasing by enabling a checkout process with fewer than three steps.",
+    "Guarantee platform legitimacy and security through validations, HTTPS, clear policies, and social proof of past winners.",
+    "Achieve performance scores above 90 on Web Vitals for superior SEO and mobile user experience.",
+    "Ensure scalability to handle peak traffic during raffle closings and live events."
+  ],
+  "key_features": [
+    "Comprehensive raffle management module with listings, detailed prize galleries, real-time ticket availability, and countdown timers.",
+    "Secure user authentication with email/password login, JWT token handling, CSRF protection, and session management.",
+    "Streamlined checkout system with multiple ticket package options and manual payment confirmation via upload of transfer receipts.",
+    "Progressive Web App support including installability, offline mode with service workers using network-first and cache-first strategies.",
+    "Integrated analytics and monitoring with Google Analytics, Google Tag Manager, Microsoft Clarity, and Sentry error logging.",
+    "Social media integration embedding Instagram feeds and WhatsApp chat widgets for enhanced engagement.",
+    "Admin panel for raffle management allowing CRUD operations on raffles and monitoring user tickets.",
+    "Sections for past raffle winners and FAQs to build trust and provide user support.",
+    "Compliance with security best practices including input sanitization, HTTP headers, and rate limiting on critical endpoints.",
+    "SEO enhancements with dynamic meta tags, OpenGraph optimization, sitemap generation, and schema.org structured data."
+  ],
+  "user_flow_summary": [
+    "User visits the homepage to view featured raffles with prize showcases and countdowns.",
+    "User browses the raffle listings and selects a raffle to see details including prize images and ticket package options.",
+    "User registers or logs in via email/password to access purchase features.",
+    "User selects ticket package quantities, proceeds to checkout and uploads payment confirmation.",
+    "After payment verification, user receives a digital receipt via email and gains access to their ticket history in profile.",
+    "User uses winner verification tool to input ticket or ID number to check results.",
+    "Admin logs into the panel to create or manage raffles and monitor ticket sales.",
+    "User accesses FAQ and contact pages for support and information."
+  ],
+  "validation_criteria": [
+    "Successful completion of purchase flow in under three steps for guest and registered users.",
+    "Secure login and registration processes with JWT and CSRF protections tested.",
+    "Performance metrics report Web Vitals scores above 90 on mobile devices.",
+    "Real-time ticket inventory updates are accurate during high traffic periods.",
+    "Payment receipt upload is processed and acknowledged correctly; digital receipts are emailed.",
+    "Offline mode works with a visible notification when the network is unavailable.",
+    "Admin panel operations perform CRUD on raffles without errors.",
+    "SEO elements dynamically update per raffle and page with correct metadata and schema markings.",
+    "Automated unit tests cover critical helpers and security functions with high pass rates.",
+    "Manual smoke tests validate end-to-end user scenarios including contact form, 404 redirects, and responsive image carousels."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React",
+      "TanStack Start",
+      "TanStack Router",
+      "TanStack Query",
+      "Vite",
+      "Tailwind CSS",
+      "Vitest",
+      "Supabase",
+      "Strapi",
+      "Cloudflare Workers"
+    ],
+    "features": [
+      {
+        "name": "Authentication",
+        "description": "Sistema completo de autenticación con login, registro, gestión de tokens y sesiones",
+        "files": [
+          "src/lib/auth.tsx",
+          "src/services/authService.ts",
+          "src/features/auth/index.ts",
+          "src/features/auth/loader.ts",
+          "src/routes/login.tsx",
+          "src/routes/registro.tsx",
+          "src/routes/perfil.tsx"
+        ]
+      },
+      {
+        "name": "Raffles Management",
+        "description": "Gestión de rifas y sorteos con visualización, detalles y disponibilidad de tickets",
+        "files": [
+          "src/services/raffleService.ts",
+          "src/features/rifas/api/queries.ts",
+          "src/features/rifas/index.ts",
+          "src/features/rifas/types.ts",
+          "src/routes/sorteos/index.tsx",
+          "src/routes/sorteos/$sorteoId.tsx"
+        ]
+      },
+      {
+        "name": "Checkout & Payments",
+        "description": "Sistema de checkout con paquetes de tickets y métodos de pago múltiples",
+        "files": [
+          "src/features/checkout/api/mutations.ts",
+          "src/features/checkout/index.ts",
+          "src/features/checkout/types.ts",
+          "src/routes/checkout/$sorteoId.tsx",
+          "src/components/PaymentMethods.tsx",
+          "src/components/PaymentArsenal.tsx",
+          "src/components/TicketPackages.tsx"
+        ]
+      },
+      {
+        "name": "UI Components",
+        "description": "Componentes reutilizables de interfaz de usuario incluyendo Header, Footer, Toast, Dialog, etc.",
+        "files": [
+          "src/components/Header.tsx",
+          "src/components/Footer.tsx",
+          "src/components/Toast.tsx",
+          "src/components/Dialog.tsx",
+          "src/components/Tooltip.tsx",
+          "src/components/ui/button.tsx",
+          "src/components/ui/card.tsx",
+          "src/components/ui/badge.tsx",
+          "src/components/ui/dropdown-menu.tsx",
+          "src/components/ui/navigation-menu.tsx",
+          "src/components/Carousel.tsx",
+          "src/components/EmptyState.tsx",
+          "src/components/NotFound.tsx"
+        ]
+      },
+      {
+        "name": "Analytics & Tracking",
+        "description": "Integración con Google Analytics, Google Tag Manager, Microsoft Clarity y Sentry para monitoreo",
+        "files": [
+          "src/lib/ga.ts",
+          "src/lib/gtm.ts",
+          "src/lib/clarity.ts",
+          "src/components/GaTracker.tsx",
+          "src/components/GtmTracker.tsx",
+          "src/components/GlobalTracker.tsx",
+          "src/components/WebVitalsReporter.tsx",
+          "src/components/SentryErrorBoundary.tsx"
+        ]
+      },
+      {
+        "name": "Social Integration",
+        "description": "Integración con Instagram para mostrar feed y WhatsApp para comunicación",
+        "files": [
+          "src/services/instagramService.ts",
+          "src/components/InstagramFeed.tsx",
+          "src/components/WhatsAppWidget.tsx",
+          "src/types/instagram.ts"
+        ]
+      },
+      {
+        "name": "Winners Section",
+        "description": "Visualización de ganadores de sorteos anteriores",
+        "files": [
+          "src/components/WinnersSection.tsx",
+          "src/routes/ganadores.tsx",
+          "src/routes/resultados.tsx"
+        ]
+      },
+      {
+        "name": "FAQ Section",
+        "description": "Sección de preguntas frecuentes",
+        "files": [
+          "src/components/FAQSection.tsx"
+        ]
+      },
+      {
+        "name": "Home Page",
+        "description": "Página principal con hero section, showcase de premios, paquetes y countdown timer",
+        "files": [
+          "src/routes/index.tsx",
+          "src/components/PrizesShowcase.tsx",
+          "src/components/CountdownTimer.tsx"
+        ]
+      },
+      {
+        "name": "API Client",
+        "description": "Cliente API unificado con retry, timeout y manejo de errores",
+        "files": [
+          "src/lib/api.ts"
+        ]
+      },
+      {
+        "name": "Security",
+        "description": "Funciones de seguridad incluyendo sanitización, rate limiting, CSRF y honeypot",
+        "files": [
+          "src/lib/security.ts",
+          "src/config/security.ts",
+          "src/hooks/useSecureForm.tsx"
+        ]
+      },
+      {
+        "name": "Admin Panel",
+        "description": "Panel de administración para gestión de sorteos",
+        "files": [
+          "src/routes/admin.tsx",
+          "src/routes/admin/sorteos.tsx"
+        ]
+      },
+      {
+        "name": "User Tickets",
+        "description": "Visualización de tickets del usuario",
+        "files": [
+          "src/routes/mis-tickets.tsx"
+        ]
+      },
+      {
+        "name": "Contact & Help",
+        "description": "Páginas de contacto y ayuda",
+        "files": [
+          "src/routes/contacto.tsx",
+          "src/routes/ayuda.tsx",
+          "src/components/ContactSection.tsx"
+        ]
+      },
+      {
+        "name": "Legal Pages",
+        "description": "Páginas legales como términos, privacidad y juego responsable",
+        "files": [
+          "src/routes/terminos.tsx",
+          "src/routes/privacidad.tsx",
+          "src/routes/juego-responsable.tsx"
+        ]
+      },
+      {
+        "name": "About",
+        "description": "Página sobre nosotros",
+        "files": [
+          "src/routes/nosotros.tsx"
+        ]
+      },
+      {
+        "name": "Hooks",
+        "description": "Hooks personalizados para media queries, navegación, PWA y formularios seguros",
+        "files": [
+          "src/hooks/useMediaQuery.ts",
+          "src/hooks/useNavigation.tsx",
+          "src/hooks/usePWA.tsx",
+          "src/hooks/useSecureForm.tsx",
+          "src/hooks/index.ts"
+        ]
+      },
+      {
+        "name": "Testing Utilities",
+        "description": "Utilidades y configuración para pruebas con Vitest y Testing Library",
+        "files": [
+          "src/test/setup.ts",
+          "src/test/utils.tsx",
+          "vitest.config.ts"
+        ]
+      }
+    ]
+  }
+}
