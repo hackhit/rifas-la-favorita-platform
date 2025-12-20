@@ -1,6 +1,5 @@
 # ==============================================================================
-# Dockerfile para Rifas La Favorita (Web Workspace)
-# Estrategia: Monorepo Root Context
+# Dockerfile para Rifas La Favorita (Solo Web)
 # ==============================================================================
 
 # Etapa 1: Builder
@@ -9,11 +8,10 @@ FROM node:20-alpine AS builder
 # Establecer directorio de trabajo en la raíz
 WORKDIR /app
 
-# Copiar TODO el código (Contexto debe ser la raíz del repo)
+# Copiar TODO el código
 COPY . .
 
 # Instalar dependencias
-# Usamos --force para asegurar que se instalen incluso si hay conflictos de peer deps
 RUN npm ci --force
 
 # Argumentos de construcción
@@ -22,12 +20,10 @@ ARG VITE_SUPABASE_ANON_KEY
 ARG VITE_FRONTEND_URL
 ARG VITE_API_URL
 
-# Construir SOLO el workspace web
-# El nombre "rifas-la-favorita-web" debe coincidir con package.json > name
+# Construir el workspace web
 RUN npm run build --workspace=rifas-la-favorita-web
 
-# Copiar manualmente el archivo de instrumentación Sentry (Reemplaza el 'copy' de Windows)
-# Aseguramos que el directorio exista
+# Copiar manualmente el archivo de instrumentación Sentry
 RUN mkdir -p apps/web/.output/server
 RUN cp apps/web/instrument.server.mjs apps/web/.output/server/instrument.server.mjs || echo "Warning: instrument.server.mjs not found"
 
@@ -59,6 +55,5 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-# Iniciar la aplicación apuntando al output compilado
-# Ajustamos la ruta al index.mjs dentro de apps/web/.output
+# Iniciar la aplicación
 CMD ["node", "--import", "./instrument.server.mjs", "apps/web/.output/server/index.mjs"]
