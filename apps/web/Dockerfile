@@ -28,12 +28,8 @@ ARG VITE_FRONTEND_URL
 ARG VITE_API_URL
 ARG VITE_STRAPI_URL
 
-# Construir la aplicación
-# Nota: Usamos 'npx vite build' directamente para evitar el comando 'copy' de Windows del package.json
-RUN npx vite build
-
-# Copiar manualmente el archivo de instrumentación (Sentry) al directorio de salida
-RUN cp instrument.server.mjs .output/server/instrument.server.mjs || echo "Warning: instrument.server.mjs not found, skipping"
+# Construir la aplicación usando el script estándar (Incluye Clean, Typecheck y Post-Build verify)
+RUN npm run build
 
 # Etapa 2: Imagen de Producción
 FROM node:20-alpine AS runner
@@ -65,4 +61,4 @@ ENV HOST=0.0.0.0
 
 # Comando de inicio
 # Replicamos el comando 'start' pero asegurando rutas Linux
-CMD ["node", "--import", "./.output/server/instrument.server.mjs", ".output/server/index.mjs"]
+CMD ["node", "--import", "./.output/server/instrument.server.mjs", ".output/server/index.js"]

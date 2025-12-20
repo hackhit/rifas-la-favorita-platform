@@ -1,7 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, Instagram, Loader2 } from 'lucide-react';
-import { InstagramService } from '@/services/instagramService';
-import { Carousel } from './Carousel';
+import { Instagram } from 'lucide-react';
 import { Tooltip } from './Tooltip';
 
 export default function InstagramFeed() {
