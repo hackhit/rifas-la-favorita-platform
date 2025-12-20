@@ -1,23 +1,20 @@
 # ==============================================================================
-# Dockerfile para Rifas La Favorita (Web)
-# Optimizado para Easypanel / Docker Deployment
+# Dockerfile para Rifas La Favorita (Web Workspace)
+# Estrategia: Monorepo Root Context
 # ==============================================================================
 
-# Etapa 1: Construcción
+# Etapa 1: Builder
 FROM node:20-alpine AS builder
 
-# Establecer directorio de trabajo
+# Establecer directorio de trabajo en la raíz
 WORKDIR /app
 
-# Instalar dependencias requeridas para compilación (si hay binarios nativos)
-RUN apk add --no-cache libc6-compat
-
-# Copiar archivos de dependencias
-# Copiar todo el código fuente PRIMERO para que npm ci detecte los workspaces
+# Copiar TODO el código (Contexto debe ser la raíz del repo)
 COPY . .
 
-# Instalar dependencias (ahora sí detectará apps/web/package.json)
-RUN npm ci
+# Instalar dependencias
+# Usamos --force para asegurar que se instalen incluso si hay conflictos de peer deps
+RUN npm ci --force
 
 # Argumentos de construcción
 ARG VITE_SUPABASE_URL
@@ -26,37 +23,43 @@ ARG VITE_FRONTEND_URL
 ARG VITE_API_URL
 ARG VITE_STRAPI_URL
 
-# Construir SOLAMENTE la web (evita errores con el backend)
-RUN npm run build --workspace=apps/web
+# Construir SOLO el workspace web
+# El nombre "rifas-la-favorita-web" debe coincidir con package.json > name
+RUN npm run build --workspace=rifas-la-favorita-web
 
-# Etapa 2: Imagen de Producción
+# Copiar manualmente el archivo de instrumentación Sentry (Reemplaza el 'copy' de Windows)
+# Aseguramos que el directorio exista
+RUN mkdir -p apps/web/.output/server
+RUN cp apps/web/instrument.server.mjs apps/web/.output/server/instrument.server.mjs || echo "Warning: instrument.server.mjs not found"
+
+# Etapa 2: Runner
 FROM node:20-alpine AS runner
-
 WORKDIR /app
 
 ENV NODE_ENV=production
 
-# Crear usuario no-root para seguridad
+# Crear usuario
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 reactjs
 
-# Copiar artefactos de la etapa de construcción
-COPY --from=builder --chown=reactjs:nodejs /app/.output ./.output
-COPY --from=builder --chown=reactjs:nodejs /app/package.json ./package.json
+# Copiar dependencias de producción (node_modules del root)
 COPY --from=builder --chown=reactjs:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=reactjs:nodejs /app/public ./public
-# Copiar el archivo de instrumentación si es necesario en runtime fuera de .output (depende de cómo se importa)
+
+# Copiar carpeta del proyecto web construida
+COPY --from=builder --chown=reactjs:nodejs /app/apps/web/.output ./apps/web/.output
+COPY --from=builder --chown=reactjs:nodejs /app/apps/web/package.json ./apps/web/package.json
+
+# Copiar archivo de instrumentación base para referencia si es necesario
 COPY --from=builder --chown=reactjs:nodejs /app/instrument.server.mjs ./instrument.server.mjs
 
 USER reactjs
 
-# Exponer el puerto
+# Exponer puerto
 EXPOSE 3000
 
-# Variables de entorno por defecto
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-# Comando de inicio
-# Replicamos el comando 'start' pero asegurando rutas Linux
-CMD ["node", "--import", "./.output/server/instrument.server.mjs", ".output/server/index.js"]
+# Iniciar la aplicación apuntando al output compilado
+# Ajustamos la ruta al index.mjs dentro de apps/web/.output
+CMD ["node", "--import", "./instrument.server.mjs", "apps/web/.output/server/index.mjs"]
