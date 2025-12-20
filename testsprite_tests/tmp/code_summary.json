@@ -1,0 +1,30 @@
+{
+  "projectPath": "c:\\desarrollo\\rifas-la-favorita-platform",
+  "projectName": "rifas-la-favorita-platform",
+  "techStack": {
+    "language": "TypeScript",
+    "framework": "React 19",
+    "metaFramework": "TanStack Start (SSR)",
+    "router": "TanStack Router",
+    "stateManagement": "TanStack Query",
+    "styling": "Tailwind CSS v4",
+    "backend": "Supabase",
+    "deployment": "Cloudflare Workers / Easypanel",
+    "testing": "Vitest, React Testing Library",
+    "monitoring": "Sentry, Web Vitals"
+  },
+  "features": [
+    "User Authentication (Supabase)",
+    "Lottery System (Sorteos)",
+    "Ticket Management",
+    "Email Notifications (Nodemailer)",
+    "Admin Dashboard",
+    "Responsive Design (Tailwind)",
+    "SSR Support"
+  ],
+  "projectStructure": {
+    "type": "monorepo",
+    "apps": ["web"],
+    "packages": []
+  }
+}

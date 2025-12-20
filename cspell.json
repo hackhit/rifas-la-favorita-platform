@@ -1,0 +1,22 @@
+{
+  "version": "0.2",
+  "language": "en,es",
+  "words": [
+    "Iniciar",
+    "Refrescar",
+    "funciones",
+    "servidor",
+    "rifas",
+    "favorita",
+    "sorteos",
+    "ganadores",
+    "boletos",
+    "premios"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    ".next",
+    "*.lock"
+  ]
+}

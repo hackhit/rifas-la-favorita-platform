@@ -1,0 +1,200 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "React",
+    "TanStack Start",
+    "TanStack Router",
+    "TanStack Query",
+    "Vite",
+    "Tailwind CSS",
+    "Vitest",
+    "Supabase",
+    "Strapi",
+    "Cloudflare Workers"
+  ],
+  "features": [
+    {
+      "name": "Authentication",
+      "description": "Sistema completo de autenticación con login, registro, gestión de tokens y sesiones",
+      "files": [
+        "src/lib/auth.tsx",
+        "src/services/authService.ts",
+        "src/features/auth/index.ts",
+        "src/features/auth/loader.ts",
+        "src/routes/login.tsx",
+        "src/routes/registro.tsx",
+        "src/routes/perfil.tsx"
+      ]
+    },
+    {
+      "name": "Raffles Management",
+      "description": "Gestión de rifas y sorteos con visualización, detalles y disponibilidad de tickets",
+      "files": [
+        "src/services/raffleService.ts",
+        "src/features/rifas/api/queries.ts",
+        "src/features/rifas/index.ts",
+        "src/features/rifas/types.ts",
+        "src/routes/sorteos/index.tsx",
+        "src/routes/sorteos/$sorteoId.tsx"
+      ]
+    },
+    {
+      "name": "Checkout & Payments",
+      "description": "Sistema de checkout con paquetes de tickets y métodos de pago múltiples",
+      "files": [
+        "src/features/checkout/api/mutations.ts",
+        "src/features/checkout/index.ts",
+        "src/features/checkout/types.ts",
+        "src/routes/checkout/$sorteoId.tsx",
+        "src/components/PaymentMethods.tsx",
+        "src/components/PaymentArsenal.tsx",
+        "src/components/TicketPackages.tsx"
+      ]
+    },
+    {
+      "name": "UI Components",
+      "description": "Componentes reutilizables de interfaz de usuario incluyendo Header, Footer, Toast, Dialog, etc.",
+      "files": [
+        "src/components/Header.tsx",
+        "src/components/Footer.tsx",
+        "src/components/Toast.tsx",
+        "src/components/Dialog.tsx",
+        "src/components/Tooltip.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/badge.tsx",
+        "src/components/ui/dropdown-menu.tsx",
+        "src/components/ui/navigation-menu.tsx",
+        "src/components/Carousel.tsx",
+        "src/components/EmptyState.tsx",
+        "src/components/NotFound.tsx"
+      ]
+    },
+    {
+      "name": "Analytics & Tracking",
+      "description": "Integración con Google Analytics, Google Tag Manager, Microsoft Clarity y Sentry para monitoreo",
+      "files": [
+        "src/lib/ga.ts",
+        "src/lib/gtm.ts",
+        "src/lib/clarity.ts",
+        "src/components/GaTracker.tsx",
+        "src/components/GtmTracker.tsx",
+        "src/components/GlobalTracker.tsx",
+        "src/components/WebVitalsReporter.tsx",
+        "src/components/SentryErrorBoundary.tsx"
+      ]
+    },
+    {
+      "name": "Social Integration",
+      "description": "Integración con Instagram para mostrar feed y WhatsApp para comunicación",
+      "files": [
+        "src/services/instagramService.ts",
+        "src/components/InstagramFeed.tsx",
+        "src/components/WhatsAppWidget.tsx",
+        "src/types/instagram.ts"
+      ]
+    },
+    {
+      "name": "Winners Section",
+      "description": "Visualización de ganadores de sorteos anteriores",
+      "files": [
+        "src/components/WinnersSection.tsx",
+        "src/routes/ganadores.tsx",
+        "src/routes/resultados.tsx"
+      ]
+    },
+    {
+      "name": "FAQ Section",
+      "description": "Sección de preguntas frecuentes",
+      "files": [
+        "src/components/FAQSection.tsx"
+      ]
+    },
+    {
+      "name": "Home Page",
+      "description": "Página principal con hero section, showcase de premios, paquetes y countdown timer",
+      "files": [
+        "src/routes/index.tsx",
+        "src/components/PrizesShowcase.tsx",
+        "src/components/CountdownTimer.tsx"
+      ]
+    },
+    {
+      "name": "API Client",
+      "description": "Cliente API unificado con retry, timeout y manejo de errores",
+      "files": [
+        "src/lib/api.ts"
+      ]
+    },
+    {
+      "name": "Security",
+      "description": "Funciones de seguridad incluyendo sanitización, rate limiting, CSRF y honeypot",
+      "files": [
+        "src/lib/security.ts",
+        "src/config/security.ts",
+        "src/hooks/useSecureForm.tsx"
+      ]
+    },
+    {
+      "name": "Admin Panel",
+      "description": "Panel de administración para gestión de sorteos",
+      "files": [
+        "src/routes/admin.tsx",
+        "src/routes/admin/sorteos.tsx"
+      ]
+    },
+    {
+      "name": "User Tickets",
+      "description": "Visualización de tickets del usuario",
+      "files": [
+        "src/routes/mis-tickets.tsx"
+      ]
+    },
+    {
+      "name": "Contact & Help",
+      "description": "Páginas de contacto y ayuda",
+      "files": [
+        "src/routes/contacto.tsx",
+        "src/routes/ayuda.tsx",
+        "src/components/ContactSection.tsx"
+      ]
+    },
+    {
+      "name": "Legal Pages",
+      "description": "Páginas legales como términos, privacidad y juego responsable",
+      "files": [
+        "src/routes/terminos.tsx",
+        "src/routes/privacidad.tsx",
+        "src/routes/juego-responsable.tsx"
+      ]
+    },
+    {
+      "name": "About",
+      "description": "Página sobre nosotros",
+      "files": [
+        "src/routes/nosotros.tsx"
+      ]
+    },
+    {
+      "name": "Hooks",
+      "description": "Hooks personalizados para media queries, navegación, PWA y formularios seguros",
+      "files": [
+        "src/hooks/useMediaQuery.ts",
+        "src/hooks/useNavigation.tsx",
+        "src/hooks/usePWA.tsx",
+        "src/hooks/useSecureForm.tsx",
+        "src/hooks/index.ts"
+      ]
+    },
+    {
+      "name": "Testing Utilities",
+      "description": "Utilidades y configuración para pruebas con Vitest y Testing Library",
+      "files": [
+        "src/test/setup.ts",
+        "src/test/utils.tsx",
+        "vitest.config.ts"
+      ]
+    }
+  ]
+}
+

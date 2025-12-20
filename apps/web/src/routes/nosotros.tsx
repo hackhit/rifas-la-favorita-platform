@@ -2,6 +2,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Users, History, Target, Heart } from 'lucide-react'
 
+import Footer from '@/components/Footer'
+
 export const Route = createFileRoute('/nosotros')({
   component: AboutPage,
   head: () => ({
@@ -15,7 +17,13 @@ export const Route = createFileRoute('/nosotros')({
       },
       {
         property: 'og:image',
-        content: 'https://rifaslafavorita.com/og-nosotros.jpg',
+        content: 'https://www.lafavoritarifas.com/og-nosotros.jpg',
+      },
+    ],
+    links: [
+      {
+        rel: 'canonical',
+        href: 'https://www.lafavoritarifas.com/nosotros',
       },
     ],
   }),
@@ -69,7 +77,7 @@ function AboutPage() {
                 </div>
                 <div className="p-6 bg-white/5 rounded-xl border border-white/10">
                     <Target className="text-amber-500 mb-2" size={32} />
-                    <h4 className="font-black text-2xl text-white">15k+</h4>
+                    <h4 className="font-black text-2xl text-white">100+</h4>
                     <p className="text-xs uppercase tracking-widest text-gray-500">Ganadores Felices</p>
                 </div>
             </div>
@@ -79,9 +87,11 @@ function AboutPage() {
             <div className="aspect-4/5 bg-gray-900 rounded-2xl overflow-hidden relative shadow-2xl border border-white/10 group">
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent z-10" />
                 {/* Placeholder for team/company image */}
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-800 text-gray-600">
-                    <span className="text-xs font-mono uppercase">[Imagen Corporativa / Equipo]</span>
-                </div>
+                <img 
+                    src="/about/trusted-team.png" 
+                    alt="Comunidad y Equipo Rifas La Favorita" 
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
                 
                 <div className="absolute bottom-0 left-0 p-8 z-20">
                     <QuoteCard quote="La transparencia no es una opción, es nuestra única forma de trabajar." author="Gerencia General" />
@@ -124,6 +134,8 @@ function AboutPage() {
             Ver Sorteos Disponibles
         </Link>
       </section>
+
+      <Footer />
     </div>
   )
 }

@@ -9,30 +9,90 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TerminosRouteImport } from './routes/terminos'
+import { Route as ResultadosRouteImport } from './routes/resultados'
+import { Route as RegistroRouteImport } from './routes/registro'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as MisTicketsRouteImport } from './routes/mis-tickets'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as JuegoResponsableRouteImport } from './routes/juego-responsable'
+import { Route as GanadoresRouteImport } from './routes/ganadores'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as AyudaRouteImport } from './routes/ayuda'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SorteosIndexRouteImport } from './routes/sorteos/index'
-import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
-import { Route as DemoStrapiRouteImport } from './routes/demo/strapi'
-import { Route as DemoStrapiArticleIdRouteImport } from './routes/demo/strapi_.$articleId'
-import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
-import { Route as DemoStartApiRequestRouteImport } from './routes/demo/start.api-request'
-import { Route as DemoApiTqTodosRouteImport } from './routes/demo/api.tq-todos'
-import { Route as DemoApiNamesRouteImport } from './routes/demo/api.names'
-import { Route as DemoStartSsrIndexRouteImport } from './routes/demo/start.ssr.index'
-import { Route as DemoStartSsrSpaModeRouteImport } from './routes/demo/start.ssr.spa-mode'
-import { Route as DemoStartSsrFullSsrRouteImport } from './routes/demo/start.ssr.full-ssr'
-import { Route as DemoStartSsrDataOnlyRouteImport } from './routes/demo/start.ssr.data-only'
+import { Route as SorteosSorteoIdRouteImport } from './routes/sorteos/$sorteoId'
+import { Route as CheckoutSuccessRouteImport } from './routes/checkout/success'
+import { Route as CheckoutCancelRouteImport } from './routes/checkout/cancel'
+import { Route as CheckoutSorteoIdRouteImport } from './routes/checkout/$sorteoId'
+import { Route as AdminSorteosRouteImport } from './routes/admin/sorteos'
 
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistroRoute = RegistroRouteImport.update({
+  id: '/registro',
+  path: '/registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NosotrosRoute = NosotrosRouteImport.update({
   id: '/nosotros',
   path: '/nosotros',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MisTicketsRoute = MisTicketsRouteImport.update({
+  id: '/mis-tickets',
+  path: '/mis-tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JuegoResponsableRoute = JuegoResponsableRouteImport.update({
+  id: '/juego-responsable',
+  path: '/juego-responsable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GanadoresRoute = GanadoresRouteImport.update({
+  id: '/ganadores',
+  path: '/ganadores',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AyudaRoute = AyudaRouteImport.update({
+  id: '/ayuda',
+  path: '/ayuda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -45,188 +105,227 @@ const SorteosIndexRoute = SorteosIndexRouteImport.update({
   path: '/sorteos/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
-  id: '/demo/tanstack-query',
-  path: '/demo/tanstack-query',
+const SorteosSorteoIdRoute = SorteosSorteoIdRouteImport.update({
+  id: '/sorteos/$sorteoId',
+  path: '/sorteos/$sorteoId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStrapiRoute = DemoStrapiRouteImport.update({
-  id: '/demo/strapi',
-  path: '/demo/strapi',
+const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
+  id: '/checkout/success',
+  path: '/checkout/success',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStrapiArticleIdRoute = DemoStrapiArticleIdRouteImport.update({
-  id: '/demo/strapi_/$articleId',
-  path: '/demo/strapi/$articleId',
+const CheckoutCancelRoute = CheckoutCancelRouteImport.update({
+  id: '/checkout/cancel',
+  path: '/checkout/cancel',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartServerFuncsRoute = DemoStartServerFuncsRouteImport.update({
-  id: '/demo/start/server-funcs',
-  path: '/demo/start/server-funcs',
+const CheckoutSorteoIdRoute = CheckoutSorteoIdRouteImport.update({
+  id: '/checkout/$sorteoId',
+  path: '/checkout/$sorteoId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartApiRequestRoute = DemoStartApiRequestRouteImport.update({
-  id: '/demo/start/api-request',
-  path: '/demo/start/api-request',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiTqTodosRoute = DemoApiTqTodosRouteImport.update({
-  id: '/demo/api/tq-todos',
-  path: '/demo/api/tq-todos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiNamesRoute = DemoApiNamesRouteImport.update({
-  id: '/demo/api/names',
-  path: '/demo/api/names',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrIndexRoute = DemoStartSsrIndexRouteImport.update({
-  id: '/demo/start/ssr/',
-  path: '/demo/start/ssr/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrSpaModeRoute = DemoStartSsrSpaModeRouteImport.update({
-  id: '/demo/start/ssr/spa-mode',
-  path: '/demo/start/ssr/spa-mode',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrFullSsrRoute = DemoStartSsrFullSsrRouteImport.update({
-  id: '/demo/start/ssr/full-ssr',
-  path: '/demo/start/ssr/full-ssr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrDataOnlyRoute = DemoStartSsrDataOnlyRouteImport.update({
-  id: '/demo/start/ssr/data-only',
-  path: '/demo/start/ssr/data-only',
-  getParentRoute: () => rootRouteImport,
+const AdminSorteosRoute = AdminSorteosRouteImport.update({
+  id: '/sorteos',
+  path: '/sorteos',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/ayuda': typeof AyudaRoute
   '/contacto': typeof ContactoRoute
+  '/ganadores': typeof GanadoresRoute
+  '/juego-responsable': typeof JuegoResponsableRoute
+  '/login': typeof LoginRoute
+  '/mis-tickets': typeof MisTicketsRoute
   '/nosotros': typeof NosotrosRoute
-  '/demo/strapi': typeof DemoStrapiRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/perfil': typeof PerfilRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/registro': typeof RegistroRoute
+  '/resultados': typeof ResultadosRoute
+  '/terminos': typeof TerminosRoute
+  '/admin/sorteos': typeof AdminSorteosRoute
+  '/checkout/$sorteoId': typeof CheckoutSorteoIdRoute
+  '/checkout/cancel': typeof CheckoutCancelRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
+  '/sorteos/$sorteoId': typeof SorteosSorteoIdRoute
   '/sorteos': typeof SorteosIndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/strapi/$articleId': typeof DemoStrapiArticleIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/ayuda': typeof AyudaRoute
   '/contacto': typeof ContactoRoute
+  '/ganadores': typeof GanadoresRoute
+  '/juego-responsable': typeof JuegoResponsableRoute
+  '/login': typeof LoginRoute
+  '/mis-tickets': typeof MisTicketsRoute
   '/nosotros': typeof NosotrosRoute
-  '/demo/strapi': typeof DemoStrapiRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/perfil': typeof PerfilRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/registro': typeof RegistroRoute
+  '/resultados': typeof ResultadosRoute
+  '/terminos': typeof TerminosRoute
+  '/admin/sorteos': typeof AdminSorteosRoute
+  '/checkout/$sorteoId': typeof CheckoutSorteoIdRoute
+  '/checkout/cancel': typeof CheckoutCancelRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
+  '/sorteos/$sorteoId': typeof SorteosSorteoIdRoute
   '/sorteos': typeof SorteosIndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/strapi/$articleId': typeof DemoStrapiArticleIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/ayuda': typeof AyudaRoute
   '/contacto': typeof ContactoRoute
+  '/ganadores': typeof GanadoresRoute
+  '/juego-responsable': typeof JuegoResponsableRoute
+  '/login': typeof LoginRoute
+  '/mis-tickets': typeof MisTicketsRoute
   '/nosotros': typeof NosotrosRoute
-  '/demo/strapi': typeof DemoStrapiRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/perfil': typeof PerfilRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/registro': typeof RegistroRoute
+  '/resultados': typeof ResultadosRoute
+  '/terminos': typeof TerminosRoute
+  '/admin/sorteos': typeof AdminSorteosRoute
+  '/checkout/$sorteoId': typeof CheckoutSorteoIdRoute
+  '/checkout/cancel': typeof CheckoutCancelRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
+  '/sorteos/$sorteoId': typeof SorteosSorteoIdRoute
   '/sorteos/': typeof SorteosIndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/strapi_/$articleId': typeof DemoStrapiArticleIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr/': typeof DemoStartSsrIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
+    | '/ayuda'
     | '/contacto'
+    | '/ganadores'
+    | '/juego-responsable'
+    | '/login'
+    | '/mis-tickets'
     | '/nosotros'
-    | '/demo/strapi'
-    | '/demo/tanstack-query'
+    | '/perfil'
+    | '/privacidad'
+    | '/registro'
+    | '/resultados'
+    | '/terminos'
+    | '/admin/sorteos'
+    | '/checkout/$sorteoId'
+    | '/checkout/cancel'
+    | '/checkout/success'
+    | '/sorteos/$sorteoId'
     | '/sorteos'
-    | '/demo/api/names'
-    | '/demo/api/tq-todos'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/strapi/$articleId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
+    | '/ayuda'
     | '/contacto'
+    | '/ganadores'
+    | '/juego-responsable'
+    | '/login'
+    | '/mis-tickets'
     | '/nosotros'
-    | '/demo/strapi'
-    | '/demo/tanstack-query'
+    | '/perfil'
+    | '/privacidad'
+    | '/registro'
+    | '/resultados'
+    | '/terminos'
+    | '/admin/sorteos'
+    | '/checkout/$sorteoId'
+    | '/checkout/cancel'
+    | '/checkout/success'
+    | '/sorteos/$sorteoId'
     | '/sorteos'
-    | '/demo/api/names'
-    | '/demo/api/tq-todos'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/strapi/$articleId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
   id:
     | '__root__'
     | '/'
+    | '/admin'
+    | '/ayuda'
     | '/contacto'
+    | '/ganadores'
+    | '/juego-responsable'
+    | '/login'
+    | '/mis-tickets'
     | '/nosotros'
-    | '/demo/strapi'
-    | '/demo/tanstack-query'
+    | '/perfil'
+    | '/privacidad'
+    | '/registro'
+    | '/resultados'
+    | '/terminos'
+    | '/admin/sorteos'
+    | '/checkout/$sorteoId'
+    | '/checkout/cancel'
+    | '/checkout/success'
+    | '/sorteos/$sorteoId'
     | '/sorteos/'
-    | '/demo/api/names'
-    | '/demo/api/tq-todos'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/strapi_/$articleId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AyudaRoute: typeof AyudaRoute
   ContactoRoute: typeof ContactoRoute
+  GanadoresRoute: typeof GanadoresRoute
+  JuegoResponsableRoute: typeof JuegoResponsableRoute
+  LoginRoute: typeof LoginRoute
+  MisTicketsRoute: typeof MisTicketsRoute
   NosotrosRoute: typeof NosotrosRoute
-  DemoStrapiRoute: typeof DemoStrapiRoute
-  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  PerfilRoute: typeof PerfilRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  RegistroRoute: typeof RegistroRoute
+  ResultadosRoute: typeof ResultadosRoute
+  TerminosRoute: typeof TerminosRoute
+  CheckoutSorteoIdRoute: typeof CheckoutSorteoIdRoute
+  CheckoutCancelRoute: typeof CheckoutCancelRoute
+  CheckoutSuccessRoute: typeof CheckoutSuccessRoute
+  SorteosSorteoIdRoute: typeof SorteosSorteoIdRoute
   SorteosIndexRoute: typeof SorteosIndexRoute
-  DemoApiNamesRoute: typeof DemoApiNamesRoute
-  DemoApiTqTodosRoute: typeof DemoApiTqTodosRoute
-  DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
-  DemoStartServerFuncsRoute: typeof DemoStartServerFuncsRoute
-  DemoStrapiArticleIdRoute: typeof DemoStrapiArticleIdRoute
-  DemoStartSsrDataOnlyRoute: typeof DemoStartSsrDataOnlyRoute
-  DemoStartSsrFullSsrRoute: typeof DemoStartSsrFullSsrRoute
-  DemoStartSsrSpaModeRoute: typeof DemoStartSsrSpaModeRoute
-  DemoStartSsrIndexRoute: typeof DemoStartSsrIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registro': {
+      id: '/registro'
+      path: '/registro'
+      fullPath: '/registro'
+      preLoaderRoute: typeof RegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nosotros': {
       id: '/nosotros'
       path: '/nosotros'
@@ -234,11 +333,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NosotrosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mis-tickets': {
+      id: '/mis-tickets'
+      path: '/mis-tickets'
+      fullPath: '/mis-tickets'
+      preLoaderRoute: typeof MisTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/juego-responsable': {
+      id: '/juego-responsable'
+      path: '/juego-responsable'
+      fullPath: '/juego-responsable'
+      preLoaderRoute: typeof JuegoResponsableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ganadores': {
+      id: '/ganadores'
+      path: '/ganadores'
+      fullPath: '/ganadores'
+      preLoaderRoute: typeof GanadoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
       fullPath: '/contacto'
       preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ayuda': {
+      id: '/ayuda'
+      path: '/ayuda'
+      fullPath: '/ayuda'
+      preLoaderRoute: typeof AyudaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -255,102 +396,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SorteosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/tanstack-query': {
-      id: '/demo/tanstack-query'
-      path: '/demo/tanstack-query'
-      fullPath: '/demo/tanstack-query'
-      preLoaderRoute: typeof DemoTanstackQueryRouteImport
+    '/sorteos/$sorteoId': {
+      id: '/sorteos/$sorteoId'
+      path: '/sorteos/$sorteoId'
+      fullPath: '/sorteos/$sorteoId'
+      preLoaderRoute: typeof SorteosSorteoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/strapi': {
-      id: '/demo/strapi'
-      path: '/demo/strapi'
-      fullPath: '/demo/strapi'
-      preLoaderRoute: typeof DemoStrapiRouteImport
+    '/checkout/success': {
+      id: '/checkout/success'
+      path: '/checkout/success'
+      fullPath: '/checkout/success'
+      preLoaderRoute: typeof CheckoutSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/strapi_/$articleId': {
-      id: '/demo/strapi_/$articleId'
-      path: '/demo/strapi/$articleId'
-      fullPath: '/demo/strapi/$articleId'
-      preLoaderRoute: typeof DemoStrapiArticleIdRouteImport
+    '/checkout/cancel': {
+      id: '/checkout/cancel'
+      path: '/checkout/cancel'
+      fullPath: '/checkout/cancel'
+      preLoaderRoute: typeof CheckoutCancelRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/server-funcs': {
-      id: '/demo/start/server-funcs'
-      path: '/demo/start/server-funcs'
-      fullPath: '/demo/start/server-funcs'
-      preLoaderRoute: typeof DemoStartServerFuncsRouteImport
+    '/checkout/$sorteoId': {
+      id: '/checkout/$sorteoId'
+      path: '/checkout/$sorteoId'
+      fullPath: '/checkout/$sorteoId'
+      preLoaderRoute: typeof CheckoutSorteoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/api-request': {
-      id: '/demo/start/api-request'
-      path: '/demo/start/api-request'
-      fullPath: '/demo/start/api-request'
-      preLoaderRoute: typeof DemoStartApiRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/tq-todos': {
-      id: '/demo/api/tq-todos'
-      path: '/demo/api/tq-todos'
-      fullPath: '/demo/api/tq-todos'
-      preLoaderRoute: typeof DemoApiTqTodosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/names': {
-      id: '/demo/api/names'
-      path: '/demo/api/names'
-      fullPath: '/demo/api/names'
-      preLoaderRoute: typeof DemoApiNamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/': {
-      id: '/demo/start/ssr/'
-      path: '/demo/start/ssr'
-      fullPath: '/demo/start/ssr'
-      preLoaderRoute: typeof DemoStartSsrIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/spa-mode': {
-      id: '/demo/start/ssr/spa-mode'
-      path: '/demo/start/ssr/spa-mode'
-      fullPath: '/demo/start/ssr/spa-mode'
-      preLoaderRoute: typeof DemoStartSsrSpaModeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/full-ssr': {
-      id: '/demo/start/ssr/full-ssr'
-      path: '/demo/start/ssr/full-ssr'
-      fullPath: '/demo/start/ssr/full-ssr'
-      preLoaderRoute: typeof DemoStartSsrFullSsrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/data-only': {
-      id: '/demo/start/ssr/data-only'
-      path: '/demo/start/ssr/data-only'
-      fullPath: '/demo/start/ssr/data-only'
-      preLoaderRoute: typeof DemoStartSsrDataOnlyRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/sorteos': {
+      id: '/admin/sorteos'
+      path: '/sorteos'
+      fullPath: '/admin/sorteos'
+      preLoaderRoute: typeof AdminSorteosRouteImport
+      parentRoute: typeof AdminRoute
     }
   }
 }
 
+interface AdminRouteChildren {
+  AdminSorteosRoute: typeof AdminSorteosRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminSorteosRoute: AdminSorteosRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AyudaRoute: AyudaRoute,
   ContactoRoute: ContactoRoute,
+  GanadoresRoute: GanadoresRoute,
+  JuegoResponsableRoute: JuegoResponsableRoute,
+  LoginRoute: LoginRoute,
+  MisTicketsRoute: MisTicketsRoute,
   NosotrosRoute: NosotrosRoute,
-  DemoStrapiRoute: DemoStrapiRoute,
-  DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  PerfilRoute: PerfilRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  RegistroRoute: RegistroRoute,
+  ResultadosRoute: ResultadosRoute,
+  TerminosRoute: TerminosRoute,
+  CheckoutSorteoIdRoute: CheckoutSorteoIdRoute,
+  CheckoutCancelRoute: CheckoutCancelRoute,
+  CheckoutSuccessRoute: CheckoutSuccessRoute,
+  SorteosSorteoIdRoute: SorteosSorteoIdRoute,
   SorteosIndexRoute: SorteosIndexRoute,
-  DemoApiNamesRoute: DemoApiNamesRoute,
-  DemoApiTqTodosRoute: DemoApiTqTodosRoute,
-  DemoStartApiRequestRoute: DemoStartApiRequestRoute,
-  DemoStartServerFuncsRoute: DemoStartServerFuncsRoute,
-  DemoStrapiArticleIdRoute: DemoStrapiArticleIdRoute,
-  DemoStartSsrDataOnlyRoute: DemoStartSsrDataOnlyRoute,
-  DemoStartSsrFullSsrRoute: DemoStartSsrFullSsrRoute,
-  DemoStartSsrSpaModeRoute: DemoStartSsrSpaModeRoute,
-  DemoStartSsrIndexRoute: DemoStartSsrIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

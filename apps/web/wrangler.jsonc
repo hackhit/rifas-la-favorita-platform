@@ -1,7 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tanstack-start-app",
+  "name": "rifas-la-favorita-web",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+  "main": "@tanstack/react-start/server-entry",
+  "vars": {
+    "VITE_FRONTEND_URL": "https://www.lafavoritarifas.com",
+    "VITE_SUPABASE_URL": "https://gbkwjmcaygiaccehqflu.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdia3dqbWNheWdpYWNjZWhxZmx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYwODY2MzgsImV4cCI6MjA4MTY2MjYzOH0.xlxfDTCMMQ6jlA1uHRm4NAz16lhIzi1xgmdJhxSbD6E",
+    "VITE_API_URL": "https://api.lafavoritarifas.com", 
+    "GTM_ID": "GTM-WXD2Q24R",
+    "GA_MEASUREMENT_ID": "G-70L533PN0F",
+    "VITE_SENTRY_DSN": "https://96b2ea9b0141dd2e721a7b990336acca@o4510562245541888.ingest.us.sentry.io/4510562249408512",
+    "VITE_CLARITY_ID": "",
+    "VITE_RECAPTCHA_SITE_KEY": ""
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "version": "0.2",
+  "language": "en,es",
+  "words": [
+    "servidor",
+    "Iniciar",
+    "funciones",
+    "Refrescar",
+    "Rifas",
+    "Favorita"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    ".output"
+  ]
+}

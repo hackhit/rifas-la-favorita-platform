@@ -1,0 +1,10 @@
+npm warn config ignoring workspace config at C:\desarrollo\rifas-la-favorita-platform\apps\web/.npmrc
+src/components/ContactSection.tsx(20,34): error TS2322: Type '{ name: string; phone: string; email: string; message: string; }' is not assignable to type 'undefined'.
+src/lib/sendEmail.ts(11,12): error TS2345: Argument of type '(ctx: { data: ContactFormData; }) => Promise<{ success: true; }>' is not assignable to parameter of type 'ServerFn<Register, "POST", undefined, undefined, Promise<{ success: true; }>>'.
+  Types of parameters 'ctx' and 'ctx' are incompatible.
+    Type 'ServerFnCtx<Register, undefined, undefined>' is not assignable to type '{ data: ContactFormData; }'.
+      Types of property 'data' are incompatible.
+        Type 'undefined' is not assignable to type 'ContactFormData'.
+src/routes/demo/start.server-funcs.tsx(7,4): error TS2339: Property 'validator' does not exist on type 'ServerFnBuilder<Register, "GET">'.
+src/routes/demo/strapi_.$articleId.tsx(1,26): error TS2307: Cannot find module '@/lib/strapiClient' or its corresponding type declarations.
+src/routes/demo/strapi_.$articleId.tsx(19,11): error TS2322: Type '"/demo/strapi"' is not assignable to type '"/" | "/nosotros" | "/sorteos" | "/contacto" | "." | ".." | "/registro" | "/perfil" | "/mis-tickets" | "/login" | "/admin" | "/sorteos/$sorteoId" | "/demo/tanstack-query" | "/checkout/success" | ... 11 more ... | "/demo/start/ssr"'.

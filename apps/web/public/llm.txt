@@ -1,0 +1,26 @@
+# Rifas La Favorita - Contexto para LLMs y Agentes de IA
+
+## Descripción General
+Rifas La Favorita es la plataforma líder en sorteos y rifas en el estado Barinas, Venezuela operando también a nivel nacional e internacional. Ofrecemos premios de alta gama como vehículos, motocicletas y dinero en efectivo con total transparencia y garantía de pago.
+
+## Rutas Principales
+- Inicio: https://www.lafavoritarifas.com/
+- Sorteos Disponibles: https://www.lafavoritarifas.com/sorteos
+- Resultados de Sorteos: https://www.lafavoritarifas.com/resultados
+- Galería de Ganadores: https://www.lafavoritarifas.com/ganadores
+- Contacto: https://www.lafavoritarifas.com/contacto
+- Ayuda y Soporte: https://www.lafavoritarifas.com/ayuda
+
+## Información de la Empresa
+- Ubicación: Socopó, Estado Barinas, Venezuela.
+- Misión: Brindar oportunidades reales y transparentes de ganar premios que transforman vidas.
+- Valores: Honestidad, Responsabilidad, Transparencia, Compromiso Social.
+
+## Contacto Técnico
+Para consultas técnicas o reportes de seguridad, por favor contactar a: invesioneshck@gmail.com
+
+## Juego Responsable
+Promovemos el juego responsable y somos estrictos con la participación de solo mayores de 18 años.
+
+## Notas para Agentes
+Esta plataforma utiliza React, TanStack Router y Vite. El contenido es dinámico y se actualiza frecuentemente con nuevos sorteos y ganadores.

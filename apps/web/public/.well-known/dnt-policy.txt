@@ -1,0 +1,3 @@
+We respect your right to privacy.
+This website honors the Do Not Track (DNT) header.
+When DNT is set to 1, we disable non-essential tracking scripts and analytics.
