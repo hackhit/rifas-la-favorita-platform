@@ -21,7 +21,6 @@ ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
 ARG VITE_FRONTEND_URL
 ARG VITE_API_URL
-ARG VITE_STRAPI_URL
 
 # Construir SOLO el workspace web
 # El nombre "rifas-la-favorita-web" debe coincidir con package.json > name
