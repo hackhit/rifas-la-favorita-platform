@@ -9,7 +9,7 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 const config = defineConfig({
   plugins: [
     // devtools(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    process.env.DEPLOY_TARGET === 'cloudflare' ? cloudflare({ viteEnvironment: { name: 'ssr' } }) : [],
     // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],

@@ -1,72 +1,52 @@
-# Guía de Despliegue en Easypanel
+# Guía de Despliegue - Rifas La Favorita (Producción)
 
-Esta guía te permitirá desplegar **Rifas La Favorita** en tu servidor con Easypanel en cuestión de minutos.
+Sigue estos pasos EXACTOS para desplegar en Easypanel sin errores.
 
-## Prerrequisitos
-1.  Tener el servidor Ubuntu configurado (ya tienes el script `setup-venezuela.sh`).
-2.  Tener Easypanel instalado (si no, el siguiente script lo hará).
-3.  Tener acceso a tu dominio `www.lafavoritarifas.com`.
+## 1. Configuración del Proyecto en Easypanel
 
-## Paso 1: Instalar Easypanel (Si no lo tienes)
+1.  Crea un **Project** llamado `Rifas La Favorita`.
+2.  Crea un servicio tipo **App** llamado `web`.
 
-Ejecuta este comando en tu servidor para instalar Easypanel (motor Docker):
+## 2. Configuración del Repositorio (Source)
 
-```bash
-curl -sSL https://get.easypanel.io | sh
-```
+Es CRUCIAL configurar esto bien para que Docker encuentre todos los archivos del monorepo.
 
-Una vez instalado, accede a `http://TU_IP_SERVIDOR:3000` y crea tu usuario administrador.
+- **Git Repository**: `hackhit/rifas-la-favorita-platform`
+- **Branch**: `master` (o la rama que uses)
+- **Base Directory / Context**: `./` (IMPORTANTE: La raíz, déjalo vacío o pon ./ o /)
+- **Docker Code Path** / **Dockerfile Path**: `apps/web/Dockerfile`
 
-## Paso 2: Crear el Proyecto
+> **Nota**: Al poner el contexto en la raíz (`./`), Docker tiene acceso al `package-lock.json` principal, solucionando los errores de dependencias.
 
-1.  En Easypanel, crea un nuevo **Project** llamado `Rifas La Favorita`.
-2.  Haz clic en **Service** > **App**.
+## 3. Variables de Entorno (Environment)
 
-## Paso 3: Configurar la Aplicación Web
-
-Configura el servicio con los siguientes datos:
-
-### General
-- **Service Name**: `web`
-- **Source**:
-    - Si usas GitHub: Conecta tu repositorio y selecciona la carpeta `apps/web`.
-    - Si usas Docker Image: Puedes construir la imagen localmente y subirla, pero Easypanel prefiere GitHub.
-    - **Recomendación**: Usa GitHub. Selecciona tu repositorio, rama `main`, y en **Build Context** o **Docker Code Path** pon `/apps/web` (o donde esté el Dockerfile).
-    - **DockerfilePath**: `Dockerfile` (Ya que lo pusimos dentro de `apps/web`).
-
-### Build (Compilación)
-Easypanel detectará automáticamente el Dockerfile.
-
-### Environment (Variables de Entorno)
-Copia y pega las claves de producción. ¡NO uses las locales!
+Pega esto en la pestaña **Environment**:
 
 ```env
 NODE_ENV=production
-VITE_SUPABASE_URL=tu_url_supabase_prod
-VITE_SUPABASE_ANON_KEY=tu_key_prod
+PORT=3000
+# Tus llaves de Supabase Y OTRAS (Cópialas de tu archivo local .env)
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
 VITE_FRONTEND_URL=https://www.lafavoritarifas.com
 VITE_API_URL=https://api.lafavoritarifas.com
 ```
 
-### Domains (Dominios)
-- **Domain**: `www.lafavoritarifas.com`
-- **Port**: `3000` (El Dockerfile expone e inicia en el 3000).
-- Activa **HTTPS** (Easypanel gestiona el SSL automáticamente).
+## 4. Dominios
 
-## Paso 4: Desplegar
+- Agrega tu dominio: `www.lafavoritarifas.com`
+- Puerto: `3000`
 
-1.  Haz clic en **Deploy**.
-2.  Verifica los logs. Deberías ver: `Server started on port 3000`.
+## 5. Deploy
+
+Dale al botón **Deploy**.
 
 ---
 
-## Solución de Problemas Comunes
+## Troubleshooting
 
-### Error de Memoria (OOM Kill)
-Si el despliegue falla en la compilación:
-1.  Asegúrate de haber corrido `setup-venezuela.sh` para activar la **Swap de 4GB**.
-2.  En Easypanel, ve a **Resources** y asigna al menos `1GB` de RAM y **CPU ilimitado** durante el build.
+### El deploy falla con "strapi not found" o similar
+Verifica que en el `Build Context` (Base Directory) hayas puesto la Raíz (`/` o `./`), NO `apps/web`.
 
-### Error de "File not found"
-Verifica que el `Build Context` en Easypanel esté apuntando a la carpeta correcta (`apps/web` si el Dockerfile está ahí, o raíz si el Dockerfile asume rutas desde la raíz).
-*Dado nuestro Dockerfile, configúralo para ejecutar el contexto en `apps/web`.*
+### El deploy falla con "copy command not found"
+Ya hemos arreglado esto en el código eliminando el comando de Windows `copy` y usando `cp` dentro de Docker. Asegúrate de haber subido los últimos cambios.

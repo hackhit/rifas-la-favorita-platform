@@ -137,6 +137,7 @@ export const ALLOWED_ORIGINS = [
   // Dev origins
   ...(import.meta.env.DEV
     ? [
+        import.meta.env.VITE_FRONTEND_URL || 'https://www.lafavoritarifas.com',
         'http://localhost:5173',
         'http://localhost:3000',
         'http://127.0.0.1:5173',
